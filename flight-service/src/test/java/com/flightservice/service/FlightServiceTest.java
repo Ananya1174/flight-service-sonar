@@ -127,7 +127,7 @@ class FlightServiceTest {
         LocalDateTime end = date.atTime(LocalTime.MAX);
 
         when(flightRepository.findByOriginIgnoreCaseAndDestinationIgnoreCaseAndDepartureTimeBetween(
-                eq("HYD"), eq("BLR"), eq(start), eq(end)))
+                "HYD", "BLR", start, end))
                 .thenReturn(List.of(f));
 
         SearchRequest req = new SearchRequest();
