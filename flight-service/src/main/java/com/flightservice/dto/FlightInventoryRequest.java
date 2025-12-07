@@ -1,26 +1,26 @@
 package com.flightservice.dto;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
+import lombok.*;
 import jakarta.validation.constraints.*;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class FlightInventoryRequest {
 
-    private String flightNumber;
+    @NotBlank
+    @JsonProperty("airline")
+    private String airline;
+
+    @JsonProperty("airlineLogoUrl")
+    private String airlineLogoUrl;
 
     @NotBlank
-    private String airlineName;
-
-    private String airlineLogoUrl;
+    private String flightNumber;
 
     @NotBlank
     private String origin;
@@ -29,21 +29,21 @@ public class FlightInventoryRequest {
     private String destination;
 
     @NotNull
-    private LocalDateTime departureTime;
+    @JsonProperty("departure")
+    private LocalDateTime departure;
 
     @NotNull
-    private LocalDateTime arrivalTime;
+    @JsonProperty("arrival")
+    private LocalDateTime arrival;
+
+    @NotNull
+    @Positive
+    private Integer totalSeats;
 
     @NotNull
     @PositiveOrZero
     private Double price;
 
-    @NotBlank
-    private String tripType; // ONEWAY or ROUNDTRIP
-
-    @Positive
-    private Integer totalSeats;
-
-    // Optional: list of seat numbers (ex: ["1A","1B"])
-    private List<String> seatNumbers;
+    // optional tripType; service will default to "ONEWAY" if missing
+    private String tripType;
 }

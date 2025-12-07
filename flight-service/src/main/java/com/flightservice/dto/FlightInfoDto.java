@@ -1,15 +1,13 @@
 package com.flightservice.dto;
 
+import lombok.*;
 import java.time.LocalDateTime;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class FlightInfoDto {
     private String flightNumber;
     private String airlineName;
